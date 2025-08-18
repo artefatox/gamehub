@@ -6,6 +6,8 @@ import com.artefatox.gamehub.entity.Game;
 import com.artefatox.gamehub.mapper.GameMapper;
 import com.artefatox.gamehub.repository.GameRepository;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -24,9 +26,9 @@ public class GameService {
         return mapper.toResponse(saved);
     }
 
-    public List<GameResponse> listAll() {
-        List<Game> games = repository.findAll();
-        return mapper.toResponse(games);
+    public Page<GameResponse> listAll(Pageable pageable) {
+        Page<Game> page = repository.findAll(pageable);
+        return page.map(mapper::toResponse);
     }
 
     public GameResponse getById(Long id) {

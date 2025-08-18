@@ -4,6 +4,7 @@ import com.artefatox.gamehub.dto.GameRequest;
 import com.artefatox.gamehub.dto.GameResponse;
 import com.artefatox.gamehub.entity.Game;
 import org.mapstruct.Mapper;
+import org.springframework.data.domain.Page;
 
 import java.util.List;
 
@@ -14,6 +15,6 @@ public interface GameMapper {
 
     GameResponse toResponse(Game game);
 
-    List<GameResponse> toResponse(List<Game> games);
+    List<GameResponse> toResponse(Page<GameResponse> games);
 
 }

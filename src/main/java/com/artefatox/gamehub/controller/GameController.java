@@ -6,6 +6,8 @@ import com.artefatox.gamehub.service.GameService;
 import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,8 +22,8 @@ public class GameController {
     private final GameService service;
 
     @GetMapping
-    public ResponseEntity<List<GameResponse>> list() {
-        List<GameResponse> response = service.listAll();
+    public ResponseEntity<Page<GameResponse>> list(Pageable pageable) {
+        Page<GameResponse> response = service.listAll(pageable);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
