@@ -24,7 +24,7 @@ public class Game {
     private String title;
 
     @Enumerated(EnumType.STRING)
-    private GameGenre genre;
+    private GameCategory category;
 
     private LocalDate releaseDate;
 

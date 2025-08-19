@@ -1,6 +1,6 @@
 package com.artefatox.gamehub.dto;
 
-import com.artefatox.gamehub.entity.GameGenre;
+import com.artefatox.gamehub.entity.GameCategory;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -12,7 +12,7 @@ public class GameRequest {
 
     private Long id;
     private String title;
-    private GameGenre genre;
+    private GameCategory category;
     private LocalDate releaseDate;
     private String developer;
 
