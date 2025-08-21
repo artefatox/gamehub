@@ -18,22 +18,27 @@ import java.time.LocalDateTime;
 public class Game {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long id;
 
+    @Column(name = "title", length = 100, nullable = false)
     private String title;
 
-    @Enumerated(EnumType.STRING)
+    @Column(name = "category" ,nullable = false)
     private GameCategory category;
 
+    @Column(name = "release_date", nullable = false)
     private LocalDate releaseDate;
 
+    @Column(name = "developer", length = 100, nullable = false)
     private String developer;
 
     @CreationTimestamp
+    @Column(nullable = false)
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
+    @Column(nullable = false)
     private LocalDateTime updatedAt;
 
 }
