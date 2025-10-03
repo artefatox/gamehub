@@ -1,5 +1,6 @@
 package com.artefatox.gamehub.controller;
 
+import com.artefatox.gamehub.dto.GameFilter;
 import com.artefatox.gamehub.dto.GameRequest;
 import com.artefatox.gamehub.dto.GameResponse;
 import com.artefatox.gamehub.service.GameService;
@@ -22,8 +23,8 @@ public class GameController {
     private final GameService service;
 
     @GetMapping
-    public ResponseEntity<Page<GameResponse>> list(Pageable pageable) {
-        Page<GameResponse> response = service.listAll(pageable);
+    public ResponseEntity<Page<GameResponse>> list(GameFilter filter, Pageable pageable) {
+        Page<GameResponse> response = service.listAll(filter, pageable);
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
